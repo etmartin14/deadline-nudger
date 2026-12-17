@@ -19,7 +19,9 @@ Deadline Nudger is a little script I built in python to remind me at 6pm my time
 3. Edit the reminders in `nudger.py` to match your schedule
 
 ## What I learned
-- [2-3 things, like debugging the NoneType error or how timezones break cron jobs]
+- Debugging NoneType error
+- How timezones break cron jobs
+- yaml file formatting
 
 ## Next ideas
 - Possibly make the notification title what my class title is so it looks cleaner, or change it to only notify me on the actual due date.
