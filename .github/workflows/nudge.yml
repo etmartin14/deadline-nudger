@@ -1,0 +1,16 @@
+name: Daily Deadline Nudge
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+jobs:
+    nudge:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+            - run: python3 nudger.py
+              env:
+                NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+                TZ: America/Denver

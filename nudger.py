@@ -1,5 +1,6 @@
-# deadline_nudger v2
-# Prints a reminder based on what day of the week it is.
+# deadline_nudger v3
+
+import os
 
 from datetime import datetime
 from pathlib import Path        # handles file paths cleanly on any OS
@@ -11,15 +12,16 @@ REMINDERS = {
     5: "📄 Weekly paper + 2 DQ replies are due TOMORROW (Sunday).",
     6: "🚨 Weekly paper + 2 DQ replies are due TODAY",
 }
-
 TOPIC_FILE = Path(__file__).parent / "topic.txt"
-topic = TOPIC_FILE.read_text().strip()
+topic = os.environ.get("NTFY_TOPIC")
+if not topic:
+    topic = TOPIC_FILE.read_text().strip()
 
 # Get today's date/time, then ask for its weekday number (0-6).
 today = datetime.now()
 day_number = today.weekday()
 message = REMINDERS.get(day_number, "✅ Nothing due today. Maybe start your DQ's early?")
-full_message = (f"{today.strftime('%a, %b %d')}: {message}")
+full_message = f"{today.strftime('%a, %b %d')}: {message}"
 print(full_message)
 
 request = urllib.request.Request(
