@@ -1,6 +1,6 @@
 # Deadline Nudger 📅
 
-Deadline Nudger is a little script I built in python to remind me at 6pm my time a day before a deadline and the day of. I built it to remind me after work to actually do my homework.
+Deadline Nudger is a little script I built in python to remind me at 6pm my time of day either "Nothing is due today" or what my assignment is and the due date/time. I built it to remind me after work to actually do my homework.
 
 ## What it does
 - Checks what day it is
@@ -19,9 +19,10 @@ Deadline Nudger is a little script I built in python to remind me at 6pm my time
 3. Edit the reminders in `nudger.py` to match your schedule
 
 ## What I learned
-- Debugging NoneType error
-- How timezones break cron jobs
-- yaml file formatting
+- Debugging a NoneType error: `print()` shows a value but doesn't save it
+- How timezones break cron jobs: GitHub runs on UTC, so I set `TZ` to get my local day
+- YAML formatting: indentation decides what belongs to what
 
 ## Next ideas
-- Possibly make the notification title what my class title is so it looks cleaner, or change it to only notify me on the actual due date.
+- Possibly make the notification title what my class title is so it looks cleaner
+- Change it to only notify me on the actual due date.
